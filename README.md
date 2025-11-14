@@ -272,22 +272,6 @@ Aggregated statistics:
 
 ---
 
-## Citation
-
-If you use these experimental artifacts, please cite:
-
-```
-[ICIT 2026 Paper Citation]
-```
-
----
-
-## Contact
-
-For questions or issues, please contact the authors or open an issue in the repository.
-
----
-
 ## License
 
 [Specify license if applicable]
