@@ -1,0 +1,16 @@
+name: Standalone timer harness
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - run: python -m zipfile -e Archive.zip "$RUNNER_TEMP/icit-artifact"
+      - run: python "$RUNNER_TEMP/icit-artifact/E0_harness_check/test_harness_standalone.py"

@@ -1,6 +1,40 @@
 # ICIT 2026 Experimental Artifacts
 
-This package contains all experimental artifacts, results, and code for reproducing the results presented in the ICIT 2026 paper submission on deployment-oriented controller evaluation for heavy-duty vehicle longitudinal control.
+This repository accompanies the published paper [“Latency-Aware Industrial CPS
+for Connected Mobility: Real-Time Benchmarks from NMPC to Edge Lookup Policies”
+(IEEE ICIT 2026)](https://doi.org/10.1109/ICIT64854.2026.11491157). It studies
+the trade-off between control quality and execution latency for heavy-duty
+vehicle controllers, including desktop and Raspberry Pi hardware-in-the-loop
+measurements.
+
+The original artifact is stored as [`Archive.zip`](Archive.zip). It contains
+scripts and recorded outputs, but the full benchmark has not yet been verified
+from this repository alone: some scripts expect external project files,
+checkpoints, specialized hardware or acados. The paper reports 300 desktop
+routes and 10,000-step embedded evaluations; those results have not been
+reproduced by the standalone check below.
+
+```mermaid
+flowchart LR
+    A[Vehicle routes and controller inputs] --> B[Controllers]
+    B --> C[Desktop timing or Raspberry Pi HIL]
+    C --> D[Latency, energy and tracking summaries]
+```
+
+## Extract the artifact
+
+Run the following from the repository root. The extracted directory is a
+working copy; the original ZIP remains unchanged.
+
+```bash
+python3 -m zipfile -e Archive.zip artifact
+cd artifact
+```
+
+The historical instructions below refer to files inside this extracted copy.
+Review individual scripts before running them: for example, the original E0
+shell script attempts to change CPU governors with `sudo` and expects external
+project paths. The standalone E0 check below does not make those changes.
 
 ## Package Contents
 
@@ -68,7 +102,8 @@ ICIT2026/
 
 ### Python Dependencies
 
-Install dependencies from `requirements.txt`:
+The archive lists dependencies in `requirements.txt`; versions are not pinned
+and a complete clean installation has not yet been verified:
 
 ```bash
 pip install -r requirements.txt
@@ -86,16 +121,20 @@ pip install -r requirements.txt
 
 ### E0: Harness Check (Desktop)
 
-Validates timer accuracy and percentile computation:
+The standalone check exercises Linux's monotonic timer and percentile
+calculation without the full controller stack or elevated privileges:
 
 ```bash
-cd E0_harness_check
-./run_e0.sh
+python E0_harness_check/test_harness_standalone.py
 ```
 
 **Output**: `results/harness_summary.json`, `results/harness_trace.jsonl`
 
 **Expected runtime**: < 1 minute
+
+The script writes new files under `E0_harness_check/results/` in the extracted
+copy. Its printed `WCET` is the maximum observed in that run, not a formal
+worst-case execution-time guarantee.
 
 ---
 
@@ -274,11 +313,12 @@ Aggregated statistics:
 
 ## License
 
-[Specify license if applicable]
+A repository-wide license has not yet been established. Contact the authors
+before reusing the code or included materials.
 
 ---
 
 **Last Updated**: 2025-11-14  
 **Package Version**: 1.0  
-**Paper**: ICIT 2026 Submission
+**Paper**: Published at IEEE ICIT 2026; see the [paper DOI](https://doi.org/10.1109/ICIT64854.2026.11491157) and [`CITATION.cff`](CITATION.cff).
 
